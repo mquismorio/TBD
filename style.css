@@ -916,3 +916,11 @@ body {
     left: 50%;
   }
 }
+
+.domains-intro {
+  max-width: 640px;
+  margin: 1.25rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #e8e2cc;
+}
