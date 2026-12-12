@@ -819,3 +819,100 @@ body {
   --t-band: #284139;
   --t-glow: 0;
 }
+
+/* ---------- Pathways dropdown in the top menu ---------- */
+.nav {
+  position: relative;
+  z-index: 20;
+}
+
+.has-dropdown {
+  position: relative;
+}
+
+.caret {
+  display: inline-block;
+  font-size: 0.7em;
+  margin-left: 0.2rem;
+  transition: transform 0.2s;
+}
+
+.has-dropdown:hover .caret,
+.has-dropdown:focus-within .caret {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 200px;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  background: var(--cream);
+  border-radius: 12px;
+  border-top: 3px solid var(--sage);
+  box-shadow: 0 14px 34px rgba(17, 26, 25, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+}
+
+/* invisible bridge so the menu stays open while moving the mouse down */
+.has-dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.dropdown {
+  margin-top: 10px;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav .dropdown a,
+.domain-page .nav .dropdown a {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  color: var(--forest);
+  white-space: nowrap;
+  text-align: left;
+}
+
+.nav .dropdown a::after {
+  display: none;
+}
+
+.nav .dropdown a:hover,
+.nav .dropdown a:focus-visible,
+.domain-page .nav .dropdown a:hover {
+  background: rgba(128, 144, 118, 0.22);
+  color: var(--umber);
+}
+
+.nav .dropdown a[aria-current="page"],
+.domain-page .nav .dropdown a[aria-current="page"] {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+@media (max-width: 600px) {
+  .dropdown {
+    left: 50%;
+  }
+}
