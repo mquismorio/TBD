@@ -401,35 +401,59 @@ body {
   }
 }
 
-/* ---------- Monterey cypress trees (hero sides) ---------- */
-.cypress {
+/* ---------- Cliff scenes with Monterey cypress trees ---------- */
+.scene {
   position: absolute;
   bottom: 0;
-  width: min(34vw, 520px);
-  height: auto;
-  opacity: 0.9;
+  width: min(38vw, 600px);
+  aspect-ratio: 560 / 520;
   pointer-events: none;
   user-select: none;
 }
 
-.cypress-left {
-  left: -2vw;
+.scene-left {
+  left: 0;
 }
 
-.cypress-right {
-  right: -2vw;
+.scene-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.cliff {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cypress {
+  position: absolute;
+  left: var(--l);
+  bottom: var(--b);
+  width: var(--w);
+  height: auto;
+  transform-origin: 22% 100%;
+}
+
+.cypress.flip {
+  transform: scaleX(-1);
+}
+
+.cypress.tilt {
+  transform: rotate(-4deg);
 }
 
 @media (max-width: 900px) {
-  .cypress {
-    width: 42vw;
-    opacity: 0.55;
+  .scene {
+    width: 44vw;
+    opacity: 0.6;
   }
 }
 
 @media (max-width: 600px) {
-  .cypress {
+  .scene {
     width: 50vw;
-    opacity: 0.3;
+    opacity: 0.35;
   }
 }
