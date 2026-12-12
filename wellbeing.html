@@ -45,7 +45,217 @@
   <main>
     <section id="tools" class="domain-tools">
       <div class="tools-area">
-        <!-- Space for a table or sliders for the Wellbeing domain -->
+        <!-- Tool 1: What do I need right now? -->
+        <div class="tool" id="need-tool">
+          <div class="tool-intro">
+            <h2>What do I need right now?</h2>
+            <p>A quick check-in. Move each slider to match how you feel in this moment, and your reading will suggest one thing to do next.</p>
+          </div>
+
+          <form class="slider-grid" onsubmit="return false">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-energy">How is your energy?</label>
+                <span class="slider-value" id="w-energy-value"></span>
+              </div>
+              <input type="range" id="w-energy" min="0" max="10" step="1" value="5" aria-describedby="w-energy-value">
+              <div class="slider-ends"><span>Exhausted</span><span>Full of energy</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-stress">How stressed do you feel?</label>
+                <span class="slider-value" id="w-stress-value"></span>
+              </div>
+              <input type="range" id="w-stress" min="0" max="10" step="1" value="4" aria-describedby="w-stress-value">
+              <div class="slider-ends"><span>Calm</span><span>Overwhelmed</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-sleep">How did you sleep last night?</label>
+                <span class="slider-value" id="w-sleep-value"></span>
+              </div>
+              <input type="range" id="w-sleep" min="0" max="10" step="1" value="6" aria-describedby="w-sleep-value">
+              <div class="slider-ends"><span>Poorly</span><span>Very well</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-fuel">When did you last eat or drink water?</label>
+                <span class="slider-value" id="w-fuel-value"></span>
+              </div>
+              <input type="range" id="w-fuel" min="0" max="10" step="1" value="3" aria-describedby="w-fuel-value">
+              <div class="slider-ends"><span>Just now</span><span>Hours ago</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-social">How is your social battery?</label>
+                <span class="slider-value" id="w-social-value"></span>
+              </div>
+              <input type="range" id="w-social" min="0" max="10" step="1" value="5" aria-describedby="w-social-value">
+              <div class="slider-ends"><span>Need space</span><span>Want company</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="w-time">How much time do you have?</label>
+                <span class="slider-value" id="w-time-value"></span>
+              </div>
+              <input type="range" id="w-time" min="0" max="10" step="1" value="3" aria-describedby="w-time-value">
+              <div class="slider-ends"><span>5 minutes</span><span>An hour or more</span></div>
+            </div>
+          </form>
+
+          <div class="tool-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="need-title"></h3>
+            <div class="result-meter" aria-hidden="true"><span id="need-meter"></span></div>
+            <p class="result-meter-caption" id="need-caption"></p>
+            <p class="result-summary" id="need-summary"></p>
+            <ul class="result-steps" id="need-steps"></ul>
+          </div>
+        </div>
+
+        <!-- Tool 2: Breathing pacer -->
+        <div class="tool" id="breathe">
+          <div class="tool-intro">
+            <h2>Breathing pacer</h2>
+            <p>Follow the circle: breathe in as it grows, hold when it pauses, and breathe out as it shrinks.</p>
+          </div>
+
+          <div class="breathe-controls">
+            <label class="breathe-select">Pattern
+              <select id="breathe-pattern" class="text-input">
+                <option value="4,4,4,4">Box breathing (4 in, 4 hold, 4 out, 4 hold)</option>
+                <option value="4,0,6,0">Calm breathing (4 in, 6 out)</option>
+                <option value="4,7,8,0">4-7-8 breathing (4 in, 7 hold, 8 out)</option>
+              </select>
+            </label>
+            <label class="breathe-select">Length
+              <select id="breathe-length" class="text-input">
+                <option value="60">1 minute</option>
+                <option value="180" selected>3 minutes</option>
+                <option value="300">5 minutes</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="tool-result breathe-card">
+            <div class="breathe-stage">
+              <div class="breathe-ring" aria-hidden="true"><div class="breathe-circle" id="breathe-circle"></div></div>
+              <p class="breathe-phase" id="breathe-phase" aria-live="polite">Ready when you are</p>
+              <p class="breathe-count" id="breathe-count"></p>
+            </div>
+            <div class="breathe-actions">
+              <button type="button" class="btn" id="breathe-start">Start</button>
+              <span class="breathe-remaining" id="breathe-remaining"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Wellbeing wheel -->
+        <div class="tool" id="wheel-tool">
+          <div class="tool-intro">
+            <h2>Wellbeing wheel</h2>
+            <p>Rate how each area of your life feels lately, from 1 (running low) to 10 (feeling full). Your wheel shows where you&rsquo;re strong and where you could use some care.</p>
+          </div>
+
+          <form class="slider-grid wheel-grid" onsubmit="return false">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-sleep">Sleep</label>
+                <span class="slider-value" id="wh-sleep-value"></span>
+              </div>
+              <input type="range" id="wh-sleep" min="1" max="10" step="1" value="5" aria-describedby="wh-sleep-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-move">Movement</label>
+                <span class="slider-value" id="wh-move-value"></span>
+              </div>
+              <input type="range" id="wh-move" min="1" max="10" step="1" value="5" aria-describedby="wh-move-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-food">Food &amp; water</label>
+                <span class="slider-value" id="wh-food-value"></span>
+              </div>
+              <input type="range" id="wh-food" min="1" max="10" step="1" value="5" aria-describedby="wh-food-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-mood">Mood</label>
+                <span class="slider-value" id="wh-mood-value"></span>
+              </div>
+              <input type="range" id="wh-mood" min="1" max="10" step="1" value="5" aria-describedby="wh-mood-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-stress">Stress (10 = well managed)</label>
+                <span class="slider-value" id="wh-stress-value"></span>
+              </div>
+              <input type="range" id="wh-stress" min="1" max="10" step="1" value="5" aria-describedby="wh-stress-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-connect">Connection with others</label>
+                <span class="slider-value" id="wh-connect-value"></span>
+              </div>
+              <input type="range" id="wh-connect" min="1" max="10" step="1" value="5" aria-describedby="wh-connect-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-fun">Hobbies &amp; fun</label>
+                <span class="slider-value" id="wh-fun-value"></span>
+              </div>
+              <input type="range" id="wh-fun" min="1" max="10" step="1" value="5" aria-describedby="wh-fun-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="wh-rest">Rest &amp; downtime</label>
+                <span class="slider-value" id="wh-rest-value"></span>
+              </div>
+              <input type="range" id="wh-rest" min="1" max="10" step="1" value="5" aria-describedby="wh-rest-value">
+              <div class="slider-ends"><span>Running low</span><span>Feeling full</span></div>
+            </div>
+          </form>
+
+          <div class="tool-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="wheel-title"></h3>
+            <div class="wheel-chart">
+              <svg id="wheel-svg" viewBox="-80 -10 600 460" role="img" aria-label="Wellbeing wheel chart"></svg>
+            </div>
+            <p class="result-summary" id="wheel-summary"></p>
+            <ul class="result-steps" id="wheel-steps"></ul>
+          </div>
+        </div>
+
+        <!-- Tool 4: Habit week grid -->
+        <div class="tool" id="habit-tool">
+          <div class="tool-intro">
+            <h2>Habit week</h2>
+            <p>Choose up to three small habits and tick them off each day this week. Your ticks are saved on this device only.</p>
+          </div>
+
+          <div class="habit-table" id="habit-table"></div>
+          <div class="people-actions">
+            <button type="button" class="btn btn-small" id="habit-clear">Clear this week</button>
+          </div>
+
+          <div class="tool-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="habit-title"></h3>
+            <div class="result-meter progress" aria-hidden="true"><span id="habit-meter"></span></div>
+            <p class="result-meter-caption" id="habit-caption"></p>
+            <p class="result-summary" id="habit-summary"></p>
+            <ul class="result-steps" id="habit-steps"></ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -53,5 +263,6 @@
   <footer class="footer">
     <p>&copy; 2026 TBD</p>
   </footer>
+  <script src="js/wellbeing.js"></script>
 </body>
 </html>
