@@ -45,7 +45,70 @@
   <main>
     <section id="tools" class="domain-tools">
       <div class="tools-area">
-        <!-- Space for a table or sliders for the Logistical domain -->
+        <div class="tool-intro">
+          <h2>Logistical decision check</h2>
+          <p>Move each slider to describe the plan, errand or appointment you&rsquo;re deciding about. Your reading updates below.</p>
+        </div>
+
+        <form class="slider-grid" id="logistical-tool" onsubmit="return false">
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="urgency">How soon does it need to happen?</label>
+              <span class="slider-value" id="urgency-value"></span>
+            </div>
+            <input type="range" id="urgency" min="0" max="10" step="1" value="5" aria-describedby="urgency-value">
+            <div class="slider-ends"><span>Whenever</span><span>Today</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="impact">What happens if it slips?</label>
+              <span class="slider-value" id="impact-value"></span>
+            </div>
+            <input type="range" id="impact" min="0" max="10" step="1" value="5" aria-describedby="impact-value">
+            <div class="slider-ends"><span>Minor hassle</span><span>Serious consequences</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="effort">How much time will it take?</label>
+              <span class="slider-value" id="effort-value"></span>
+            </div>
+            <input type="range" id="effort" min="0" max="10" step="1" value="5" aria-describedby="effort-value">
+            <div class="slider-ends"><span>A few minutes</span><span>Days of work</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="flex">Can it be moved or rescheduled?</label>
+              <span class="slider-value" id="flex-value"></span>
+            </div>
+            <input type="range" id="flex" min="0" max="10" step="1" value="5" aria-describedby="flex-value">
+            <div class="slider-ends"><span>Fixed date</span><span>Very flexible</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="people">Who else is relying on it?</label>
+              <span class="slider-value" id="people-value"></span>
+            </div>
+            <input type="range" id="people" min="0" max="10" step="1" value="3" aria-describedby="people-value">
+            <div class="slider-ends"><span>Just me</span><span>Many people</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="energy">How much energy do you have right now?</label>
+              <span class="slider-value" id="energy-value"></span>
+            </div>
+            <input type="range" id="energy" min="0" max="10" step="1" value="5" aria-describedby="energy-value">
+            <div class="slider-ends"><span>Drained</span><span>Energized</span></div>
+          </div>
+        </form>
+
+        <div class="tool-result" id="result" aria-live="polite">
+          <p class="result-label">Your reading</p>
+          <h3 class="result-title" id="result-title"></h3>
+          <div class="result-meter" aria-hidden="true"><span id="result-meter-fill"></span></div>
+          <p class="result-meter-caption" id="result-meter-caption"></p>
+          <p class="result-summary" id="result-summary"></p>
+          <ul class="result-steps" id="result-steps"></ul>
+        </div>
       </div>
     </section>
   </main>
@@ -53,5 +116,6 @@
   <footer class="footer">
     <p>&copy; 2026 TBD</p>
   </footer>
+  <script src="js/logistical.js"></script>
 </body>
 </html>
