@@ -179,6 +179,24 @@ body {
   filter: drop-shadow(0 10px 30px rgba(76, 61, 25, 0.2));
 }
 
+/* Soft white glow behind the title so it stands out from the trees */
+.title-wrap {
+  position: relative;
+}
+
+.title-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.55) 35%,
+    rgba(255, 255, 255, 0) 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
 @keyframes shine {
   to { background-position: 200% center; }
 }
@@ -413,7 +431,7 @@ body {
 /* One large tree on the left, leaning in toward the centre */
 .cypress-big {
   left: -5vw;
-  width: min(44vw, 52vh, 820px);
+  width: min(54vw, 74vh, 1000px);
 }
 
 /* A medium and a small tree overlapping on the right, mirrored to lean inward */
@@ -421,7 +439,7 @@ body {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: min(40vw, 48vh, 740px);
+  width: min(48vw, 66vh, 900px);
   aspect-ratio: 1 / 0.84;
   pointer-events: none;
 }
