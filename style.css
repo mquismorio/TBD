@@ -1230,3 +1230,127 @@ body {
 .theme-forest .money-input:focus-within {
   border-color: var(--forest);
 }
+
+/* ---------- Social page: relationship energy map ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.person-head {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.person-head .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.remove-person {
+  flex-shrink: 0;
+  width: 2.4rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.15);
+  color: var(--cream);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove-person:hover,
+.remove-person:focus-visible {
+  background: #F8D794;
+  color: var(--ink);
+}
+
+.slider-head.spaced {
+  margin-top: 1.25rem;
+}
+
+.people-actions {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.btn-small {
+  margin-top: 0;
+  padding: 0.65rem 1.5rem;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #F8D794;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(17, 26, 25, 0.3);
+}
+
+.btn-small:hover {
+  background: var(--cream);
+}
+
+.btn-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.energy-map {
+  max-width: 460px;
+  margin: 1.5rem auto 0.5rem;
+}
+
+.energy-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--font-body);
+}
+
+.map-frame {
+  stroke: rgba(76, 61, 25, 0.35);
+  stroke-width: 1.5;
+}
+
+.map-axis {
+  stroke: rgba(76, 61, 25, 0.35);
+  stroke-dasharray: 4 4;
+}
+
+.map-quad {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--umber);
+  opacity: 0.8;
+}
+
+.map-label {
+  font-size: 11px;
+  fill: var(--olive);
+}
+
+.map-dot circle {
+  fill: var(--umber);
+  stroke: var(--cream);
+  stroke-width: 3;
+  transition: cx 0.25s, cy 0.25s;
+}
+
+.map-dot text {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--cream);
+  pointer-events: none;
+}

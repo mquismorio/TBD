@@ -45,7 +45,96 @@
   <main>
     <section id="tools" class="domain-tools">
       <div class="tools-area">
-        <!-- Space for a table or sliders for the Social domain -->
+        <!-- Tool 1: Should I bring it up? -->
+        <div class="tool" id="conflict-tool">
+          <div class="tool-intro">
+            <h2>Should I bring it up?</h2>
+            <p>Think of a conflict or something someone did that&rsquo;s been on your mind, then move each slider to describe it. Your reading updates below.</p>
+          </div>
+
+          <form class="slider-grid" onsubmit="return false">
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="bother">How much is it bothering you?</label>
+              <span class="slider-value" id="bother-value"></span>
+            </div>
+            <input type="range" id="bother" min="0" max="10" step="1" value="5" aria-describedby="bother-value">
+            <div class="slider-ends"><span>Barely</span><span>Constantly</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="often">How often does it happen?</label>
+              <span class="slider-value" id="often-value"></span>
+            </div>
+            <input type="range" id="often" min="0" max="10" step="1" value="4" aria-describedby="often-value">
+            <div class="slider-ends"><span>Just once</span><span>All the time</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="close">How close are you to this person?</label>
+              <span class="slider-value" id="close-value"></span>
+            </div>
+            <input type="range" id="close" min="0" max="10" step="1" value="6" aria-describedby="close-value">
+            <div class="slider-ends"><span>Acquaintance</span><span>Very close</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="heat">How heated do you feel right now?</label>
+              <span class="slider-value" id="heat-value"></span>
+            </div>
+            <input type="range" id="heat" min="0" max="10" step="1" value="3" aria-describedby="heat-value">
+            <div class="slider-ends"><span>Calm</span><span>Very upset</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="stakes">What&rsquo;s at risk if it stays unresolved?</label>
+              <span class="slider-value" id="stakes-value"></span>
+            </div>
+            <input type="range" id="stakes" min="0" max="10" step="1" value="5" aria-describedby="stakes-value">
+            <div class="slider-ends"><span>Very little</span><span>A lot</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="raised">Have you brought it up before?</label>
+              <span class="slider-value" id="raised-value"></span>
+            </div>
+            <input type="range" id="raised" min="0" max="10" step="1" value="1" aria-describedby="raised-value">
+            <div class="slider-ends"><span>Never</span><span>Many times</span></div>
+          </div>
+          </form>
+
+          <div class="tool-result" id="conflict-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="conflict-title"></h3>
+            <div class="result-meter" aria-hidden="true"><span id="conflict-meter"></span></div>
+            <p class="result-meter-caption" id="conflict-caption"></p>
+            <p class="result-summary" id="conflict-summary"></p>
+            <ul class="result-steps" id="conflict-steps"></ul>
+          </div>
+        </div>
+
+        <!-- Tool 2: Relationship energy map -->
+        <div class="tool" id="map-tool">
+          <div class="tool-intro">
+            <h2>Relationship energy map</h2>
+            <p>Add a few people in your life (initials are fine). Rate how close you are and how you usually feel after time with them, and see where each person lands on the map.</p>
+          </div>
+
+          <div class="people-list" id="people-list"></div>
+          <div class="people-actions">
+            <button type="button" class="btn btn-small" id="add-person">+ Add a person</button>
+          </div>
+
+          <div class="tool-result" id="map-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="map-title"></h3>
+            <div class="energy-map">
+              <svg id="energy-map" viewBox="0 0 420 420" role="img" aria-label="Map of people by closeness and energy"></svg>
+            </div>
+            <p class="result-summary" id="map-summary"></p>
+            <ul class="result-steps" id="map-steps"></ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -53,5 +142,6 @@
   <footer class="footer">
     <p>&copy; 2026 TBD</p>
   </footer>
+  <script src="js/social.js"></script>
 </body>
 </html>
