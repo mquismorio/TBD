@@ -1746,3 +1746,74 @@ body {
     font-size: 0;
   }
 }
+
+/* Calendar export */
+.export-panel {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(128, 144, 118, 0.14);
+  border-left: 4px solid var(--forest);
+}
+
+.export-panel h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--forest);
+}
+
+.export-panel > p {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--olive);
+}
+
+.export-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.export-options .check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.export-options input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--forest);
+}
+
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-field .text-input {
+  width: auto;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(54, 66, 46, 0.3);
+  background: #fff;
+}
+
+#export-ics {
+  margin-top: 0;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.export-note {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--umber);
+}
