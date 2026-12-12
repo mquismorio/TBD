@@ -1090,3 +1090,98 @@ body {
 .result-steps li::marker {
   color: var(--sage);
 }
+
+/* ---------- Multiple tools on one page ---------- */
+.tool + .tool {
+  margin-top: 5rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(255, 251, 235, 0.15);
+}
+
+.text-input,
+.money-input {
+  width: 100%;
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.95);
+  color: var(--ink);
+  font: inherit;
+}
+
+.text-input {
+  padding: 0.6rem 0.8rem;
+  border: 2px solid transparent;
+}
+
+.money-input {
+  display: flex;
+  align-items: center;
+  border: 2px solid transparent;
+  padding-left: 0.8rem;
+}
+
+.money-input span {
+  font-weight: 600;
+  color: var(--umber);
+}
+
+.money-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.8rem 0.6rem 0.35rem;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+.text-input:focus,
+.money-input:focus-within {
+  outline: none;
+  border-color: #F8D794;
+}
+
+.money-input input:focus {
+  outline: none;
+}
+
+/* Savings progress bar and milestone timeline */
+.result-meter.progress span {
+  background: linear-gradient(90deg, var(--sage), #F8D794);
+}
+
+.milestones {
+  list-style: none;
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 0.75rem;
+}
+
+.milestones li {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(128, 144, 118, 0.15);
+  border-left: 4px solid var(--sage);
+}
+
+.milestones li.done {
+  background: rgba(248, 215, 148, 0.4);
+  border-left-color: var(--umber);
+}
+
+.milestones strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--forest);
+}
+
+.milestones span {
+  font-size: 0.85rem;
+  color: var(--umber);
+}
+
+@media (min-width: 700px) {
+  .slider-grid.two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -45,7 +45,114 @@
   <main>
     <section id="tools" class="domain-tools">
       <div class="tools-area">
-        <!-- Space for a table or sliders for the Financial domain -->
+        <!-- Tool 1: Should I buy it? -->
+        <div class="tool" id="buy-tool">
+          <div class="tool-intro">
+            <h2>Should I buy it?</h2>
+            <p>Think of something you&rsquo;re considering buying, then move each slider to describe it. Your reading updates below.</p>
+          </div>
+
+          <form class="slider-grid" onsubmit="return false">
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="need">How much do you need it?</label>
+              <span class="slider-value" id="need-value"></span>
+            </div>
+            <input type="range" id="need" min="0" max="10" step="1" value="5" aria-describedby="need-value">
+            <div class="slider-ends"><span>Just want it</span><span>Truly need it</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="use">How often will you use it?</label>
+              <span class="slider-value" id="use-value"></span>
+            </div>
+            <input type="range" id="use" min="0" max="10" step="1" value="5" aria-describedby="use-value">
+            <div class="slider-ends"><span>Rarely</span><span>Every day</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="fit">How does it fit your budget right now?</label>
+              <span class="slider-value" id="fit-value"></span>
+            </div>
+            <input type="range" id="fit" min="0" max="10" step="1" value="5" aria-describedby="fit-value">
+            <div class="slider-ends"><span>Would stretch me</span><span>Easily affordable</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="waited">How long have you wanted it?</label>
+              <span class="slider-value" id="waited-value"></span>
+            </div>
+            <input type="range" id="waited" min="0" max="10" step="1" value="3" aria-describedby="waited-value">
+            <div class="slider-ends"><span>Just now</span><span>For months</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="alt">Is there a cheaper or free alternative?</label>
+              <span class="slider-value" id="alt-value"></span>
+            </div>
+            <input type="range" id="alt" min="0" max="10" step="1" value="5" aria-describedby="alt-value">
+            <div class="slider-ends"><span>Yes, a good one</span><span>None at all</span></div>
+          </div>
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="mood">How are you feeling as you decide?</label>
+              <span class="slider-value" id="mood-value"></span>
+            </div>
+            <input type="range" id="mood" min="0" max="10" step="1" value="3" aria-describedby="mood-value">
+            <div class="slider-ends"><span>Calm and clear</span><span>Stressed or rushed</span></div>
+          </div>
+          </form>
+
+          <div class="tool-result" id="buy-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="buy-title"></h3>
+            <div class="result-meter" aria-hidden="true"><span id="buy-meter"></span></div>
+            <p class="result-meter-caption" id="buy-caption"></p>
+            <p class="result-summary" id="buy-summary"></p>
+            <ul class="result-steps" id="buy-steps"></ul>
+          </div>
+        </div>
+
+        <!-- Tool 2: Savings goal timeline -->
+        <div class="tool" id="save-tool">
+          <div class="tool-intro">
+            <h2>Savings goal timeline</h2>
+            <p>Set a goal and how much you can put aside each week to see when you&rsquo;ll get there.</p>
+          </div>
+
+          <form class="slider-grid two-col" onsubmit="return false">
+            <div class="slider-field">
+              <div class="slider-head"><label for="goal-name">What are you saving for?</label></div>
+              <input type="text" id="goal-name" class="text-input" placeholder="e.g. A trip, a laptop, an emergency fund" maxlength="40">
+            </div>
+            <div class="slider-field">
+              <div class="slider-head"><label for="goal-amount">Goal amount</label></div>
+              <div class="money-input"><span>$</span><input type="number" id="goal-amount" min="1" step="1" value="1500" inputmode="decimal"></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head"><label for="goal-saved">Saved so far</label></div>
+              <div class="money-input"><span>$</span><input type="number" id="goal-saved" min="0" step="1" value="200" inputmode="decimal"></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="goal-weekly">How much can you save each week?</label>
+                <span class="slider-value" id="goal-weekly-value"></span>
+              </div>
+              <input type="range" id="goal-weekly" min="0" max="300" step="5" value="50" aria-describedby="goal-weekly-value">
+              <div class="slider-ends"><span>$0</span><span>$300</span></div>
+            </div>
+          </form>
+
+          <div class="tool-result" id="save-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="save-title"></h3>
+            <div class="result-meter progress" aria-hidden="true"><span id="save-meter"></span></div>
+            <p class="result-meter-caption" id="save-caption"></p>
+            <p class="result-summary" id="save-summary"></p>
+            <ol class="milestones" id="save-milestones"></ol>
+            <ul class="result-steps" id="save-steps"></ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -53,5 +160,6 @@
   <footer class="footer">
     <p>&copy; 2026 TBD</p>
   </footer>
+  <script src="js/financial.js"></script>
 </body>
 </html>
