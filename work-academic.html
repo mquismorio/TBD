@@ -105,6 +105,20 @@
             </div>
             <div class="calendar-view" id="calendar-view" aria-live="polite"></div>
             <ul class="result-steps" id="planner-steps"></ul>
+
+            <div class="export-panel" id="export-panel">
+              <h4>Add this plan to your calendar</h4>
+              <p>Download a calendar file that opens in Apple Calendar, Outlook, or most phone calendars. For Google Calendar, use Settings &rarr; Import &amp; export.</p>
+              <div class="export-options">
+                <label class="check"><input type="checkbox" id="export-deadlines" checked> Deadlines (all-day, with a reminder the day before)</label>
+                <label class="check"><input type="checkbox" id="export-sessions" checked> Planned work sessions</label>
+                <label class="time-field" for="export-start">Start work sessions at
+                  <input type="time" id="export-start" value="16:00" class="text-input">
+                </label>
+              </div>
+              <button type="button" class="btn" id="export-ics">Download calendar file (.ics)</button>
+              <p class="export-note" id="export-note" aria-live="polite"></p>
+            </div>
           </div>
         </div>
       </div>

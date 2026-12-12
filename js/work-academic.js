@@ -314,6 +314,7 @@
     const days = plan(tasks);
     lastDays = days;
     lastTasks = tasks;
+    window.__tbdPlan = () => ({ days: lastDays, tasks: lastTasks });
     renderCalendar();
 
     const week = days.slice(0, 7);
@@ -384,4 +385,110 @@
   taskRow("Presentation slides", 6, 5);
   taskRow("Exam revision", 9, 6);
   update();
+})();
+
+// ---------- Export the plan as a calendar file (.ics) ----------
+// Re-reads the page so the export always matches what's on screen.
+(function () {
+  const el = (id) => document.getElementById(id);
+  const btn = el("export-ics");
+  if (!btn) return;
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const dateStr = (d) => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const localStamp = (d) => dateStr(d) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+  const utcStamp = (d) =>
+    d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + "Z";
+  const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+
+  // Lines longer than 75 bytes must be folded
+  function fold(line) {
+    const out = [];
+    let cur = "";
+    for (const ch of line) {
+      if (new TextEncoder().encode(cur + ch).length > (out.length ? 74 : 75)) {
+        out.push(cur);
+        cur = ch;
+      } else cur += ch;
+    }
+    out.push(cur);
+    return out.join("\r\n ");
+  }
+
+  btn.addEventListener("click", () => {
+    const plan = window.__tbdPlan && window.__tbdPlan();
+    const note = el("export-note");
+    if (!plan || !plan.tasks.length) {
+      note.textContent = "Add at least one deadline first.";
+      return;
+    }
+    const wantDeadlines = el("export-deadlines").checked;
+    const wantSessions = el("export-sessions").checked;
+    if (!wantDeadlines && !wantSessions) {
+      note.textContent = "Choose deadlines, work sessions, or both.";
+      return;
+    }
+    const [sh, sm] = (el("export-start").value || "16:00").split(":").map(Number);
+    const now = new Date();
+    const stamp = utcStamp(now);
+    const uid = (k) => k + "-" + now.getTime() + "@tbd-planner";
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TBD//Deadline Planner//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:TBD deadline plan"];
+    let count = 0;
+
+    if (wantDeadlines) {
+      plan.tasks.forEach((t, i) => {
+        const end = new Date(t.due.getFullYear(), t.due.getMonth(), t.due.getDate() + 1);
+        lines.push(
+          "BEGIN:VEVENT",
+          "UID:" + uid("due-" + i),
+          "DTSTAMP:" + stamp,
+          "DTSTART;VALUE=DATE:" + dateStr(t.due),
+          "DTEND;VALUE=DATE:" + dateStr(end),
+          "SUMMARY:" + esc("Due: " + t.name),
+          "DESCRIPTION:" + esc("Estimated " + t.hours + " hours of work. Planned with TBD."),
+          "TRANSP:TRANSPARENT",
+          "BEGIN:VALARM",
+          "ACTION:DISPLAY",
+          "DESCRIPTION:" + esc(t.name + " is due tomorrow"),
+          "TRIGGER:-PT15H",
+          "END:VALARM",
+          "END:VEVENT"
+        );
+        count++;
+      });
+    }
+
+    if (wantSessions) {
+      plan.days.forEach((day, di) => {
+        let start = new Date(day.date.getFullYear(), day.date.getMonth(), day.date.getDate(), sh, sm);
+        day.blocks.forEach((b, bi) => {
+          const end = new Date(start.getTime() + b.hours * 3600000);
+          lines.push(
+            "BEGIN:VEVENT",
+            "UID:" + uid("work-" + di + "-" + bi),
+            "DTSTAMP:" + stamp,
+            "DTSTART:" + localStamp(start),
+            "DTEND:" + localStamp(end),
+            "SUMMARY:" + esc("Work on: " + b.task.name),
+            "DESCRIPTION:" + esc(b.hours + " hours toward " + b.task.name + " (due " + b.task.due.toDateString() + "). Planned with TBD."),
+            "END:VEVENT"
+          );
+          start = end;
+          count++;
+        });
+      });
+    }
+
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tbd-deadline-plan.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    note.textContent = "Downloaded " + count + (count === 1 ? " event" : " events") + ". Open the file to add them to your calendar.";
+  });
 })();
