@@ -624,3 +624,75 @@ body {
     gap: 0.5rem 1.25rem;
   }
 }
+
+/* ---------- Clickable domain cards ---------- */
+.domain {
+  padding: 0;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.domain-link {
+  display: block;
+  height: 100%;
+  padding: 1.5rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+
+.domain:hover,
+.domain:focus-within {
+  transform: translateY(-4px);
+  background: rgba(255, 251, 235, 0.14);
+  box-shadow: -8px 8px 20px rgba(255, 255, 255, 0.28);
+}
+
+.domain-link:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* ---------- Individual domain pages ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--olive);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--umber);
+  text-decoration: underline;
+}
+
+/* Reserved space for the domain's longer description */
+.domain-about {
+  max-width: 720px;
+  min-height: 8rem;
+  margin: 1.5rem auto 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--olive);
+}
+
+.domain-about p + p {
+  margin-top: 1rem;
+}
+
+/* Colour-blocked area reserved for a table or sliders */
+.domain-tools {
+  background: var(--olive);
+  color: var(--cream);
+  padding: 4rem 2rem;
+}
+
+.tools-area {
+  max-width: 1000px;
+  min-height: 420px;
+  margin: 0 auto;
+}
+
+.page-title.domain-title {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+}
