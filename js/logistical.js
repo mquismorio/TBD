@@ -6,7 +6,7 @@
   // Words shown next to each slider for its current value
   const scale = {
     urgency: ["Whenever", "Whenever", "Someday", "Someday", "In a few weeks", "In a few weeks", "This week", "This week", "In a day or two", "Today", "Today"],
-    impact: ["Barely matters", "Minor hassle", "Minor hassle", "Small setback", "Small setback", "Noticeable", "Noticeable", "Costly", "Costly", "Serious", "Serious"],
+    impact: ["Very little", "Very little", "A little", "A little", "Some", "Some", "Quite a bit", "Quite a bit", "A lot", "A lot", "A lot"],
     effort: ["Minutes", "Minutes", "Under an hour", "Under an hour", "A few hours", "A few hours", "Half a day", "A full day", "A full day", "Several days", "Several days"],
     flex: ["Fixed", "Fixed", "Hard to move", "Hard to move", "Somewhat", "Somewhat", "Fairly flexible", "Fairly flexible", "Flexible", "Very flexible", "Very flexible"],
     people: ["Just me", "Just me", "One person", "One person", "A couple", "A few people", "A few people", "Several", "Several", "Many", "Many"],
