@@ -582,9 +582,12 @@ body {
 .domain {
   padding: 1.5rem 1.25rem;
   background: rgba(255, 251, 235, 0.08);
-  border: 1px solid rgba(255, 251, 235, 0.18);
   border-top: 4px solid var(--sage);
   border-radius: 12px;
+  /* White outline and shadow on the bottom and left sides */
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: -6px 6px 14px rgba(255, 255, 255, 0.18);
 }
 
 .domain h3 {
@@ -597,8 +600,8 @@ body {
 /* Reserved space for each domain's description */
 .domain-desc {
   margin-top: 0.75rem;
-  min-height: 4.5rem;
   font-size: 0.95rem;
+  line-height: 1.5;
   color: #e8e2cc;
 }
 
