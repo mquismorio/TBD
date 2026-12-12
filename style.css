@@ -1185,3 +1185,48 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- Lighter slider/input cards (Financial page only) ---------- */
+.theme-forest .slider-field {
+  background: #EEF0E4;
+  border-left: 3px solid var(--sage);
+  border-bottom: 3px solid var(--sage);
+  box-shadow: -4px 4px 14px rgba(17, 26, 25, 0.18);
+}
+
+.theme-forest .slider-head label {
+  color: var(--forest);
+}
+
+.theme-forest .slider-ends {
+  color: var(--olive);
+}
+
+.theme-forest .slider-field input[type="range"] {
+  background: linear-gradient(to right, var(--forest) var(--fill), rgba(54, 66, 46, 0.18) var(--fill));
+}
+
+.theme-forest .slider-field input[type="range"]::-webkit-slider-thumb {
+  background: #F8D794;
+  border-color: var(--forest);
+}
+
+.theme-forest .slider-field input[type="range"]::-moz-range-thumb {
+  background: #F8D794;
+  border-color: var(--forest);
+}
+
+.theme-forest .slider-field input[type="range"]:focus-visible {
+  outline-color: var(--forest);
+}
+
+.theme-forest .text-input,
+.theme-forest .money-input {
+  background: var(--cream);
+  border-color: rgba(54, 66, 46, 0.25);
+}
+
+.theme-forest .text-input:focus,
+.theme-forest .money-input:focus-within {
+  border-color: var(--forest);
+}
