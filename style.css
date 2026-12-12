@@ -401,59 +401,62 @@ body {
   }
 }
 
-/* ---------- Cliff scenes with Monterey cypress trees ---------- */
-.scene {
+/* ---------- Monterey cypress trees ---------- */
+.cypress {
   position: absolute;
   bottom: 0;
-  width: min(38vw, 600px);
-  aspect-ratio: 560 / 520;
+  height: auto;
   pointer-events: none;
   user-select: none;
 }
 
-.scene-left {
-  left: 0;
+/* One large tree on the left, leaning in toward the centre */
+.cypress-big {
+  left: -5vw;
+  width: min(44vw, 52vh, 820px);
 }
 
-.scene-right {
+/* A medium and a small tree overlapping on the right, mirrored to lean inward */
+.grove-right {
+  position: absolute;
   right: 0;
+  bottom: 0;
+  width: min(40vw, 48vh, 740px);
+  aspect-ratio: 1 / 0.84;
+  pointer-events: none;
+}
+
+.cypress-medium {
+  right: -8%;
+  width: 86%;
   transform: scaleX(-1);
 }
 
-.cliff {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.cypress {
-  position: absolute;
-  left: var(--l);
-  bottom: var(--b);
-  width: var(--w);
-  height: auto;
-  transform-origin: 22% 100%;
-}
-
-.cypress.flip {
-  transform: scaleX(-1);
-}
-
-.cypress.tilt {
-  transform: rotate(-4deg);
+.cypress-small {
+  left: -14%;
+  width: 48%;
+  transform: scaleX(-1) rotate(3deg);
+  transform-origin: 78% 100%;
 }
 
 @media (max-width: 900px) {
-  .scene {
-    width: 44vw;
-    opacity: 0.6;
+  .cypress-big {
+    width: 50vw;
+  }
+
+  .grove-right {
+    width: 46vw;
+  }
+
+  .cypress-big,
+  .grove-right {
+    opacity: 0.55;
   }
 }
 
 @media (max-width: 600px) {
-  .scene {
-    width: 50vw;
-    opacity: 0.35;
+  .cypress-big,
+  .grove-right {
+    opacity: 0.3;
   }
 }
