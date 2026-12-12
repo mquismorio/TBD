@@ -45,7 +45,68 @@
   <main>
     <section id="tools" class="domain-tools">
       <div class="tools-area">
-        <!-- Space for a table or sliders for the Work/ Academic domain -->
+        <!-- Tool: Weekly deadline planner -->
+        <div class="tool" id="planner-tool">
+          <div class="tool-intro">
+            <h2>Weekly deadline planner</h2>
+            <p>Add your upcoming deadlines and roughly how many hours each will take. The planner builds a week starting today, tackling the soonest deadlines first.</p>
+          </div>
+
+          <div class="planner-settings slider-grid two-col">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="daily-hours">Hours you can work on these each day</label>
+                <span class="slider-value" id="daily-hours-value"></span>
+              </div>
+              <input type="range" id="daily-hours" min="1" max="10" step="0.5" value="3" aria-describedby="daily-hours-value">
+              <div class="slider-ends"><span>1 hour</span><span>10 hours</span></div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="weekend-hours">Hours on weekends</label>
+                <span class="slider-value" id="weekend-hours-value"></span>
+              </div>
+              <input type="range" id="weekend-hours" min="0" max="10" step="0.5" value="1" aria-describedby="weekend-hours-value">
+              <div class="slider-ends"><span>Day off</span><span>10 hours</span></div>
+            </div>
+          </div>
+
+          <div class="task-table" role="table" aria-label="Deadlines">
+            <div class="task-row task-row-head" role="row">
+              <span role="columnheader">Task or assignment</span>
+              <span role="columnheader">Due date</span>
+              <span role="columnheader">Hours needed</span>
+              <span role="columnheader"><span class="visually-hidden">Remove</span></span>
+            </div>
+            <div id="task-rows"></div>
+          </div>
+          <div class="people-actions">
+            <button type="button" class="btn btn-small" id="add-task">+ Add a deadline</button>
+          </div>
+
+          <div class="tool-result" id="planner-result" aria-live="polite">
+            <p class="result-label">Your reading</p>
+            <h3 class="result-title" id="planner-title"></h3>
+            <div class="result-meter" aria-hidden="true"><span id="planner-meter"></span></div>
+            <p class="result-meter-caption" id="planner-caption"></p>
+            <p class="result-summary" id="planner-summary"></p>
+            <div class="cal-toolbar">
+              <div class="cal-views" role="group" aria-label="Calendar view">
+                <button type="button" data-view="today">Today</button>
+                <button type="button" data-view="week" aria-pressed="true">Week</button>
+                <button type="button" data-view="month">Month</button>
+              </div>
+              <div class="cal-nav" id="cal-nav">
+                <button type="button" id="cal-prev" aria-label="Previous">&lsaquo;</button>
+                <span id="cal-label"></span>
+                <button type="button" id="cal-next" aria-label="Next">&rsaquo;</button>
+                <button type="button" id="cal-reset" class="cal-reset">Back to today</button>
+              </div>
+            </div>
+            <div class="calendar-view" id="calendar-view" aria-live="polite"></div>
+            <ul class="result-steps" id="planner-steps"></ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -53,5 +114,6 @@
   <footer class="footer">
     <p>&copy; 2026 TBD</p>
   </footer>
+  <script src="js/work-academic.js"></script>
 </body>
 </html>
