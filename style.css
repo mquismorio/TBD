@@ -696,3 +696,126 @@ body {
 .page-title.domain-title {
   font-size: clamp(2.8rem, 8vw, 5.5rem);
 }
+
+/* ---------- Domain page colour themes ---------- */
+.domain-page {
+  --t-bg: var(--cream);
+  --t-title-1: var(--forest);
+  --t-title-2: var(--umber);
+  --t-text: var(--olive);
+  --t-nav: var(--olive);
+  --t-nav-hover: var(--umber);
+  --t-band: var(--olive);
+  --t-glow: 1;
+  background: var(--t-bg);
+}
+
+.domain-page .page-hero {
+  background:
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.12), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(17, 26, 25, 0.12), transparent 55%),
+    var(--t-bg);
+}
+
+.domain-page .logo,
+.domain-page .nav a:not(.logo) {
+  color: var(--t-nav);
+}
+
+.domain-page .nav a:not(.logo):hover,
+.domain-page .nav a[aria-current="page"] {
+  color: var(--t-nav-hover);
+}
+
+.domain-page .nav a:not(.logo)::after {
+  background: var(--t-nav-hover);
+}
+
+.domain-page .page-title {
+  background-image: linear-gradient(120deg, var(--t-title-1) 0%, var(--t-title-2) 50%, var(--t-title-1) 100%);
+}
+
+.domain-page .title-wrap::before {
+  opacity: var(--t-glow);
+}
+
+.domain-page .back-link,
+.domain-page .domain-about {
+  color: var(--t-text);
+}
+
+.domain-page .back-link:hover {
+  color: var(--t-nav-hover);
+}
+
+.domain-page .domain-tools {
+  background: var(--t-band);
+}
+
+/* Logistical: sage with gold */
+.theme-sage {
+  --t-bg: #809076;
+  --t-title-1: #F8D794;
+  --t-title-2: #FFFBEB;
+  --t-text: #111A19;
+  --t-nav: #111A19;
+  --t-nav-hover: #F8D794;
+  --t-band: #36422E;
+  --t-glow: 0;
+}
+
+.theme-sage .page-title {
+  filter: drop-shadow(0 3px 10px rgba(17, 26, 25, 0.35));
+}
+
+/* Financial: deep forest with gold */
+.theme-forest {
+  --t-bg: #284139;
+  --t-title-1: #F8D794;
+  --t-title-2: #FFFBEB;
+  --t-text: #FFFBEB;
+  --t-nav: #FFFBEB;
+  --t-nav-hover: #F8D794;
+  --t-band: #111A19;
+  --t-glow: 0;
+}
+
+/* Social: warm taupe with cream */
+.theme-taupe {
+  --t-bg: #908471;
+  --t-title-1: #FFFBEB;
+  --t-title-2: #F8D794;
+  --t-text: #111A19;
+  --t-nav: #111A19;
+  --t-nav-hover: #FFFBEB;
+  --t-band: #4C3D19;
+  --t-glow: 0;
+}
+
+.theme-taupe .page-title {
+  filter: drop-shadow(0 3px 10px rgba(76, 61, 25, 0.4));
+}
+
+/* Work/ Academic: olive with sage */
+.theme-olive {
+  --t-bg: #36422E;
+  --t-title-1: #FFFBEB;
+  --t-title-2: #809076;
+  --t-text: #FFFBEB;
+  --t-nav: #FFFBEB;
+  --t-nav-hover: #809076;
+  --t-band: #284139;
+  --t-glow: 0;
+}
+
+/* Wellbeing: gold with deep brown and forest */
+.theme-gold {
+  --t-bg: #F8D794;
+  --t-title-1: #4C3D19;
+  --t-title-2: #284139;
+  --t-text: #111A19;
+  --t-nav: #111A19;
+  --t-nav-hover: #4C3D19;
+  --t-band: #284139;
+  --t-glow: 0;
+}
