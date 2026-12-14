@@ -278,15 +278,27 @@ body {
 }
 
 /* ---------- Decision fatigue intro ---------- */
-.intro {
-  background: var(--olive);
-  color: var(--cream);
-  padding: 6rem 2rem;
+.about {
+  max-width: 880px;
 }
 
-.intro-inner {
-  max-width: 760px;
-  margin: 0 auto;
+/* Decision fatigue card inside the About section */
+.intro {
+  margin-top: 2.5rem;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3rem);
+  background: var(--olive);
+  color: var(--cream);
+  text-align: left;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(54, 66, 46, 0.2);
+}
+
+.section .intro p {
+  color: inherit;
+}
+
+.section .intro .intro-note {
+  color: #e8e2cc;
 }
 
 .definition {
