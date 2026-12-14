@@ -280,15 +280,15 @@ body {
 /* ---------- Decision fatigue intro ---------- */
 .problem {
   max-width: none;
-  background: linear-gradient(140deg, #4C3D19 0%, #6b5a35 100%);
+  background: linear-gradient(140deg, #EFE7D3 0%, #DCCFB4 100%);
 }
 
 .problem h2 {
-  color: #FFFBEB;
+  color: #4C3D19;
 }
 
 .problem h2::after {
-  background: #F8D794;
+  background: #908471;
 }
 
 /* Space reserved for writing to be added later */
@@ -299,7 +299,7 @@ body {
 }
 
 .section .problem-writing p {
-  color: #f3eedb;
+  color: #36422E;
   font-size: 1.1rem;
 }
 
