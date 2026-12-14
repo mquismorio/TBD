@@ -425,9 +425,17 @@ body {
   border-top-color: #F8D794;
 }
 
-.result-umber {
-  background: linear-gradient(140deg, #4C3D19 0%, #6b5a35 100%);
-  border-top-color: #809076;
+.result-gold {
+  background: linear-gradient(140deg, #F8D794 0%, #e6c27c 100%);
+  border-top-color: #4C3D19;
+}
+
+.result-gold h3 {
+  color: #284139;
+}
+
+.section .result-gold .result-writing p {
+  color: #36422E;
 }
 
 .result-taupe {
