@@ -278,6 +278,36 @@ body {
 }
 
 /* ---------- Decision fatigue intro ---------- */
+.problem {
+  max-width: none;
+  background: linear-gradient(140deg, #4C3D19 0%, #6b5a35 100%);
+}
+
+.problem h2 {
+  color: #FFFBEB;
+}
+
+.problem h2::after {
+  background: #F8D794;
+}
+
+/* Space reserved for writing to be added later */
+.problem-writing {
+  max-width: 760px;
+  min-height: 10rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.section .problem-writing p {
+  color: #f3eedb;
+  font-size: 1.1rem;
+}
+
+.section .problem-writing p + p {
+  margin-top: 1rem;
+}
+
 .about {
   max-width: 880px;
 }
