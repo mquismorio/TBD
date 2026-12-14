@@ -50,6 +50,7 @@ body {
 .blob-1 { width: 480px; height: 480px; background: var(--sage);  top: -140px; left: -120px; }
 .blob-2 { width: 420px; height: 420px; background: var(--gold);  top: 30%;    right: -140px; opacity: 0.4; }
 .blob-3 { width: 380px; height: 380px; background: var(--taupe); bottom: -160px; left: 30%; opacity: 0.25; }
+.blob-4 { width: 300px; height: 300px; background: var(--umber); top: 55%; left: -120px; opacity: 0.12; }
 
 .grid {
   position: absolute;
@@ -82,12 +83,31 @@ body {
   color: transparent;
 }
 
+/* Palette stripe above the name */
+.stripe {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0.9rem;
+}
+
+.stripe i {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.stripe i:nth-child(1) { background: var(--forest); }
+.stripe i:nth-child(2) { background: var(--sage); }
+.stripe i:nth-child(3) { background: var(--gold); }
+.stripe i:nth-child(4) { background: var(--taupe); }
+.stripe i:nth-child(5) { background: var(--umber); }
+
 .course {
   margin-top: 0.25rem;
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--taupe);
+  color: var(--umber);
 }
 
 /* ---------- Two-column layout ---------- */
@@ -110,6 +130,16 @@ body {
   gap: 2.5rem;
 }
 
+.topic {
+  --accent: var(--sage);
+  --heading: var(--forest);
+  --tint: rgba(128, 144, 118, 0.14);
+}
+
+.topic-sage  { --accent: var(--sage);  --heading: var(--forest); --tint: rgba(128, 144, 118, 0.16); }
+.topic-taupe { --accent: var(--taupe); --heading: var(--olive);  --tint: rgba(144, 132, 113, 0.16); }
+.topic-umber { --accent: var(--umber); --heading: var(--umber);  --tint: rgba(248, 215, 148, 0.30); }
+
 .topic h2,
 .page-title {
   font-family: var(--font-display);
@@ -126,7 +156,11 @@ body {
   height: 3px;
   margin-top: 0.6rem;
   border-radius: 2px;
-  background: var(--gold);
+  background: var(--accent, var(--gold));
+}
+
+.topic h2 {
+  color: var(--heading);
 }
 
 /* Space reserved for writing to be added later */
@@ -134,8 +168,8 @@ body {
   margin-top: 1rem;
   min-height: 9rem;
   padding: 1.25rem 1.5rem;
-  background: rgba(255, 255, 255, 0.55);
-  border-left: 4px solid var(--sage);
+  background: linear-gradient(135deg, var(--tint, rgba(128, 144, 118, 0.14)), rgba(255, 255, 255, 0.6));
+  border-left: 4px solid var(--accent, var(--sage));
   border-radius: 10px;
   color: var(--olive);
   font-size: 1.02rem;
@@ -147,6 +181,11 @@ body {
 
 .writing-tall {
   min-height: 22rem;
+}
+
+.writing-gold {
+  background: linear-gradient(135deg, rgba(248, 215, 148, 0.35), rgba(128, 144, 118, 0.12));
+  border-left-color: var(--umber);
 }
 
 /* Right: the two linked headers */
@@ -172,8 +211,19 @@ body {
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
-.link-card + .link-card {
-  background: var(--olive);
+.card-forest {
+  background: linear-gradient(140deg, var(--forest) 0%, var(--olive) 100%);
+  border-top-color: var(--gold);
+}
+
+.card-umber {
+  background: linear-gradient(140deg, var(--umber) 0%, #6b5a35 100%);
+  border-top-color: var(--sage);
+}
+
+.card-umber .go {
+  background: var(--sage);
+  color: var(--cream);
 }
 
 .link-card h2 {
@@ -229,13 +279,18 @@ body {
 }
 
 .back-link:hover {
-  color: var(--umber);
+  color: var(--sage);
   text-decoration: underline;
 }
 
 .page-title {
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 900;
+  background: linear-gradient(120deg, var(--umber) 0%, var(--olive) 50%, var(--sage) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
   margin-bottom: 1.5rem;
 }
 
