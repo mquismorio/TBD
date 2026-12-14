@@ -308,6 +308,40 @@ body {
   margin-top: 1rem;
 }
 
+.solutions {
+  max-width: none;
+  background: linear-gradient(140deg, #F8D794 0%, #e6c27c 100%);
+}
+
+.solutions h2 {
+  color: #284139;
+}
+
+.solutions h2::after {
+  background: #4C3D19;
+}
+
+/* Space reserved for writing to be added later */
+.solutions-writing {
+  max-width: 760px;
+  min-height: 6rem;
+  margin: 2rem auto 0;
+  text-align: left;
+}
+
+.section .solutions-writing p {
+  color: #36422E;
+  font-size: 1.1rem;
+}
+
+.section .solutions-writing p + p {
+  margin-top: 1rem;
+}
+
+.solutions .btn {
+  margin-top: 1rem;
+}
+
 .about {
   max-width: 880px;
 }
