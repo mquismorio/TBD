@@ -216,14 +216,14 @@ body {
   border-top-color: var(--gold);
 }
 
-.card-umber {
-  background: linear-gradient(140deg, var(--umber) 0%, #6b5a35 100%);
-  border-top-color: var(--sage);
+.card-sage {
+  background: linear-gradient(140deg, #6f8065 0%, #4f5d47 100%);
+  border-top-color: var(--taupe);
 }
 
-.card-umber .go {
-  background: var(--sage);
-  color: var(--cream);
+.card-sage .go {
+  background: var(--cream);
+  color: var(--olive);
 }
 
 .link-card h2 {
