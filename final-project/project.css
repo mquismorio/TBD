@@ -1,0 +1,259 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #FFFBEB;
+  --ink: #111A19;
+  --forest: #284139;
+  --olive: #36422E;
+  --sage: #809076;
+  --taupe: #908471;
+  --umber: #4C3D19;
+  --gold: #F8D794;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------- Soft background (same feel as the TBD hero) ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+
+.blob-1 { width: 480px; height: 480px; background: var(--sage);  top: -140px; left: -120px; }
+.blob-2 { width: 420px; height: 420px; background: var(--gold);  top: 30%;    right: -140px; opacity: 0.4; }
+.blob-3 { width: 380px; height: 380px; background: var(--taupe); bottom: -160px; left: 30%; opacity: 0.25; }
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(40, 65, 57, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 65, 57, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+/* ---------- Name in the top left ---------- */
+.byline {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  padding-bottom: 0.08em;
+  background: linear-gradient(120deg, var(--forest) 0%, var(--olive) 35%, var(--umber) 70%, var(--forest) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.course {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--taupe);
+}
+
+/* ---------- Two-column layout ---------- */
+.layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 4rem;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* Left: the three topics */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.topic h2,
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.2;
+}
+
+.topic h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+/* Space reserved for writing to be added later */
+.writing {
+  margin-top: 1rem;
+  min-height: 9rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 4px solid var(--sage);
+  border-radius: 10px;
+  color: var(--olive);
+  font-size: 1.02rem;
+}
+
+.writing p + p {
+  margin-top: 0.9rem;
+}
+
+.writing-tall {
+  min-height: 22rem;
+}
+
+/* Right: the two linked headers */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.link-card {
+  display: block;
+  padding: 2rem 1.75rem;
+  background: var(--forest);
+  color: var(--cream);
+  text-decoration: none;
+  border-top: 4px solid var(--gold);
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  box-shadow: -6px 6px 18px rgba(40, 65, 57, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.link-card + .link-card {
+  background: var(--olive);
+}
+
+.link-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--cream);
+}
+
+.link-card p {
+  margin-top: 0.6rem;
+  color: #e8e2cc;
+}
+
+.go {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: -10px 10px 26px rgba(40, 65, 57, 0.35);
+}
+
+.link-card:focus-visible {
+  outline: 2px solid var(--umber);
+  outline-offset: 4px;
+}
+
+/* ---------- Takeaways page ---------- */
+.single {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--olive);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--umber);
+  text-decoration: underline;
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--taupe);
+}
+
+/* ---------- Small screens: stack the columns ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .links {
+    position: static;
+  }
+}
