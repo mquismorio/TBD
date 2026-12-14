@@ -257,23 +257,6 @@ body {
   color: var(--olive);
 }
 
-#contact {
-  max-width: none;
-  background: var(--forest);
-}
-
-#contact h2 {
-  color: var(--cream);
-}
-
-#contact h2::after {
-  background: var(--taupe);
-}
-
-#contact p {
-  color: #e8e2cc;
-}
-
 .footer {
   text-align: center;
   padding: 2rem;
@@ -383,40 +366,6 @@ body {
   margin-top: 0.25rem;
   font-size: 0.9rem;
   color: var(--umber);
-}
-
-/* ---------- Contact ---------- */
-.contact-line {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-.contact-email {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--cream);
-  font-size: 1.15rem;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.contact-email:hover {
-  color: #fff;
-  border-bottom-color: var(--taupe);
-}
-
-.contact-email .icon {
-  color: var(--sage);
-  flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-  .contact-email {
-    font-size: 1rem;
-    word-break: break-all;
-  }
 }
 
 /* ---------- Monterey cypress trees ---------- */
