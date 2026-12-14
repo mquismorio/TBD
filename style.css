@@ -419,6 +419,22 @@ body {
   color: var(--cream);
 }
 
+/* A different palette colour for each block */
+.result-sage {
+  background: linear-gradient(140deg, #6f8065 0%, #4f5d47 100%);
+  border-top-color: #F8D794;
+}
+
+.result-umber {
+  background: linear-gradient(140deg, #4C3D19 0%, #6b5a35 100%);
+  border-top-color: #809076;
+}
+
+.result-taupe {
+  background: linear-gradient(140deg, #908471 0%, #6a604f 100%);
+  border-top-color: #FFFBEB;
+}
+
 /* Space reserved for writing to be added later */
 .result-writing {
   margin-top: 0.75rem;
@@ -426,7 +442,7 @@ body {
 }
 
 .section .result-writing p {
-  color: #e8e2cc;
+  color: #f3eedb;
 }
 
 /* ---------- Monterey cypress trees ---------- */
