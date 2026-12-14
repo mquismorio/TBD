@@ -380,6 +380,55 @@ body {
   color: var(--umber);
 }
 
+/* ---------- Did it Work? ---------- */
+.results {
+  max-width: none;
+  background: var(--forest);
+}
+
+.results h2 {
+  color: var(--cream);
+}
+
+.results h2::after {
+  background: #F8D794;
+}
+
+.result-list {
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+  display: grid;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.result-block {
+  padding: 1.5rem 1.75rem;
+  background: rgba(255, 251, 235, 0.06);
+  border-top: 4px solid #F8D794;
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  box-shadow: -6px 6px 14px rgba(255, 255, 255, 0.12);
+}
+
+.result-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+/* Space reserved for writing to be added later */
+.result-writing {
+  margin-top: 0.75rem;
+  min-height: 6rem;
+}
+
+.section .result-writing p {
+  color: #e8e2cc;
+}
+
 /* ---------- Monterey cypress trees ---------- */
 .cypress {
   position: absolute;
